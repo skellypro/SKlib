@@ -1,0 +1,49 @@
+#pragma once
+
+#include <memory>
+
+namespace std {
+	template < class charT, class traits = char_traits<charT>,		// basic_string::traits_type
+		class Alloc = allocator<charT>>									// basic_string::allocator_type
+	class basic_string {
+	public:
+		/*********CONSTRUCTORS***********/
+		//default (1)
+		explicit basic_string(const allocator_type& alloc = allocator_type());
+		//copy(2)
+		basic_string(const basic_string& str);
+		basic_string(const basic_string& str, const allocator_type& alloc);
+		//substring(3)
+		basic_string(const basic_string& str, size_type pos, size_type len = npos, const allocator_type& alloc = allocator_type());
+		//from c - string(4)
+		basic_string(const charT * s, const allocator_type & alloc = allocator_type());
+		//from buffer(5)
+		basic_string(const charT* s, size_type n, const allocator_type& alloc = allocator_type());
+		//fill(6)
+		basic_string(size_type n, charT c, const allocator_type& alloc = allocator_type());
+		//range(7)
+		template <class InputIterator>
+		basic_string(InputIterator first, InputIterator last, const allocator_type& alloc = allocator_type());
+		//initializer list(8)
+		basic_string(initializer_list<charT> il, const allocator_type& alloc = allocator_type());
+		//move(9)
+		basic_string(basic_string&& str) noexcept;
+		basic_string(basic_string&& str, const allocator_type& alloc);
+
+		/*********DESTRUCTOR***********/
+		~basic_string();
+
+		// assignment operators
+		// string(1)
+		basic_string& operator= (const basic_string& str);
+		//c - string(2)
+		basic_string & operator= (const charT * s);
+		//character(3)
+		basic_string& operator= (charT c);
+		//initializer list(4)
+		basic_string& operator= (initializer_list<charT> il);
+		//move(5)
+		basic_string& operator= (basic_string&& str) noexcept;
+	};
+}
+#include "../libc/string/basic_string.cpp"
