@@ -252,6 +252,7 @@ namespace std {
 	template <class Iterator>
 	reference move_iterator<Iterator>::operator[] (difference_type n) const {}
 
+	/**non-member operator overloads for move_iterator**/
 	template <class Iterator1, class Iterator2>
 	bool operator== (const move_iterator<Iterator1>& lhs, const move_iterator<Iterator2>& rhs);
 	template <class Iterator1, class Iterator2>
@@ -271,9 +272,7 @@ namespace std {
 
 	template <class Iterator1, class Iterator2>
 	auto operator- (const move_iterator<Iterator>& lhs, const move_iterator<Iterator>& rhs)
-		-> decltype (rhs.base() - lhs.base()) {
-		return rhs.base() - lhs.base();
-	}
+		-> decltype (rhs.base() - lhs.base());
 
 	template <class InputIterator, class Distance>
 	void advance(InputIterator& it, Distance n);
@@ -322,7 +321,5 @@ namespace std {
 	insert_iterator<Container> inserter(Container& x, typename Container::iterator it);
 
 	template <class Iterator>
-	move_iterator<Iterator> make_move_iterator(Iterator it) {
-		return move_iterator<Iterator>(it);
-	}
+	move_iterator<Iterator> make_move_iterator(Iterator it);
 }
