@@ -39,7 +39,7 @@ namespace std {
 	template <class Iterator>
 	reverse_iterator<Iterator> operator+ (typename reverse_iterator<Iterator>::difference_type n,
 		const reverse_iterator<Iterator>& rev_it) {
-
+		
 	}
 
 	template <class Iterator1, class Iterator2>
@@ -87,7 +87,7 @@ namespace std {
 	}
 
 
-	/**non-member functions for iterator**/
+	/**non-member functions for iterator header**/
 	template <class InputIterator, class Distance>
 	void advance(InputIterator& it, Distance n) {
 
@@ -150,4 +150,4 @@ namespace std {
 	move_iterator<Iterator> make_move_iterator(Iterator it) {
 		return move_iterator<Iterator>(it);
 	}
-}
+}	
